@@ -1,0 +1,52 @@
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import Home from './pages/Home.jsx';
+import Shop from './pages/Shop.jsx';
+import Details from './pages/Details.jsx';
+import Cart from './pages/Cart.jsx';
+import Orders from './pages/Orders.jsx';
+import Login from './pages/Login.jsx';
+import Signup from './pages/Signup.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
+import NotFound from './pages/NotFound.jsx';
+import Dashboard from './pages/dashboard/Dashboard.jsx';
+import { MobilesAdmin, BannersAdmin, OffersAdmin } from './pages/dashboard/Content.jsx';
+import OrdersAdmin from './pages/dashboard/OrdersAdmin.jsx';
+import UsersAdmin from './pages/dashboard/UsersAdmin.jsx';
+
+export default function App() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/mobiles/:id" element={<Details />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/orders" element={<Orders />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin', 'moderator']} />}>
+            <Route path="/dashboard" element={<Dashboard />}>
+              <Route index element={<MobilesAdmin />} />
+              <Route path="banners" element={<BannersAdmin />} />
+              <Route path="offers" element={<OffersAdmin />} />
+              <Route path="orders" element={<OrdersAdmin />} />
+              <Route element={<ProtectedRoute roles={['admin']} />}>
+                <Route path="users" element={<UsersAdmin />} />
+              </Route>
+            </Route>
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}
