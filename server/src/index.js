@@ -9,6 +9,7 @@ import bannerRoutes from './routes/banners.js';
 import offerRoutes from './routes/offers.js';
 import orderRoutes from './routes/orders.js';
 import userRoutes from './routes/users.js';
+import statsRoutes from './routes/stats.js';
 import { errorHandler } from './middleware/error.js';
 
 checkEnv();
@@ -25,6 +26,7 @@ app.use('/api/banners', bannerRoutes);
 app.use('/api/offers', offerRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/stats', statsRoutes);
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 app.use(errorHandler);
 
