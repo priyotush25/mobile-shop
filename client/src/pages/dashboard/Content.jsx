@@ -1,5 +1,5 @@
 import CrudManager from './CrudManager.jsx';
-import { money } from '../../lib/format.js';
+import { formatDate, money } from '../../lib/format.js';
 
 const mobileFields = [
   { name: 'name', label: 'Name', required: true },
@@ -36,18 +36,29 @@ const offerFields = [
   { name: 'active', label: 'Active', type: 'checkbox', initial: true },
 ];
 
+const mobileBadge = (m) =>
+  m.stock === 0 ? { label: 'Sold out', tone: 'red' }
+    : m.stock <= 5 ? { label: `${m.stock} left`, tone: 'amber' }
+      : { label: 'In stock', tone: 'green' };
+
+const bannerBadge = (b) => (b.active ? { label: 'Active', tone: 'green' } : { label: 'Hidden', tone: 'gray' });
+
+const offerBadge = (o) =>
+  !o.active ? { label: 'Hidden', tone: 'gray' }
+    : new Date(o.endsAt) < new Date() ? { label: 'Expired', tone: 'red' }
+      : { label: 'Active', tone: 'green' };
+
 export const MobilesAdmin = () => (
-  <CrudManager key="mobiles" title="Mobiles" path="/mobiles" fields={mobileFields}
-    describe={(m) => `${m.brand} · ${money(m.price)} · ${m.stock} in stock`} />
+  <CrudManager key="mobiles" title="Mobiles" noun="Mobile" path="/mobiles" fields={mobileFields} showImage badge={mobileBadge}
+    describe={(m) => `${m.brand} · ${money(m.price)} · ${m.stock} in stock${m.featured ? ' · Featured' : ''}`} />
 );
 
 export const BannersAdmin = () => (
-  <CrudManager key="banners" title="Hero banners" path="/banners" listPath="/banners?all=true" fields={bannerFields}
-    describe={(b) => `${b.active ? 'Active' : 'Hidden'} · order ${b.order}`} />
+  <CrudManager key="banners" title="Hero banners" noun="Banner" path="/banners" listPath="/banners?all=true" fields={bannerFields}
+    showImage badge={bannerBadge} describe={(b) => `${b.subtitle || 'No subtitle'} · order ${b.order}`} />
 );
 
 export const OffersAdmin = () => (
-  <CrudManager key="offers" title="Offers" path="/offers" listPath="/offers?all=true" fields={offerFields}
-    describe={(o) => `${o.discountPercent}% · ${o.brand || 'All brands'} · ${
-      !o.active ? 'Hidden' : new Date(o.endsAt) < new Date() ? 'Expired' : 'Active'}`} />
+  <CrudManager key="offers" title="Offers" noun="Offer" path="/offers" listPath="/offers?all=true" fields={offerFields}
+    badge={offerBadge} describe={(o) => `${o.discountPercent}% off · ${o.brand || 'All brands'} · ends ${formatDate(o.endsAt)}`} />
 );

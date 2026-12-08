@@ -9,16 +9,16 @@ export default function Signup() {
   if (user) return <Navigate to={from} replace />;
 
   return (
-    <AuthForm title="Create account" button="Sign up"
+    <AuthForm title="Create account" subtitle="It takes less than a minute." button="Sign up"
       fields={[
-        { name: 'name', placeholder: 'Full name', autoComplete: 'name', maxLength: 80 },
-        { name: 'email', type: 'email', placeholder: 'Email', autoComplete: 'email' },
-        { name: 'password', type: 'password', placeholder: 'Password (min 6)', minLength: 6, autoComplete: 'new-password' },
+        { name: 'name', label: 'Full name', placeholder: 'Your name', autoComplete: 'name', maxLength: 80 },
+        { name: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com', autoComplete: 'email' },
+        { name: 'password', label: 'Password', type: 'password', placeholder: 'At least 6 characters', minLength: 6, autoComplete: 'new-password' },
       ]}
       onSubmit={({ name, email, password }) =>
         signup(name, email, password).catch((e) => { throw new Error(authError(e)); })}>
       <p>We will email you a verification link.</p>
-      <p>Have an account? <Link to="/login" state={{ from }} className="font-medium text-zinc-900 underline">Login</Link></p>
+      <p>Have an account? <Link to="/login" state={{ from }} className="font-semibold text-brand-700 hover:underline">Login</Link></p>
     </AuthForm>
   );
 }
